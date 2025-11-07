@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Update Student</title>
+  <!-- Bootstrap CSS -->
+  <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+  <link href="style.css" type="text/css" rel="stylesheet">
+  <script>
+    // Function to update student by SID
+    function updateStudentBySID(event) {
+      event.preventDefault(); // Prevent form submission
+      const sid = document.getElementById('sid').value;
+      const updatedStudent = {
+        FirstName: document.getElementById('firstName').value,
+        LastName: document.getElementById('lastName').value,
+        Email: document.getElementById('email').value,
+        NearCity: document.getElementById('nearCity').value,
+        Guardian: document.getElementById('guardian').value,
+        Course: document.getElementById('course').value.split(','),
+        Subjects: document.getElementById('subjects').value.split(','),
+      };
+
+      const xhr = new XMLHttpRequest();
+      xhr.open('PUT', `http://localhost:3000/api/update-student-by-sid/${sid}`, true);
+      xhr.setRequestHeader('Content-Type', 'application/json');
+      xhr.onload = function () {
+        if (this.status === 200) {
+          const response = JSON.parse(this.responseText);
+          alert(response.message);
+        } else {
+          const response = JSON.parse(this.responseText);
+          alert(response.message);
+        }
+      };
+      xhr.send(JSON.stringify(updatedStudent));
+    }
+
+    // Function to update student by First Name
+    function updateStudentByName(event) {
+      event.preventDefault(); // Prevent form submission
+      const firstName = document.getElementById('firstNameName').value;
+      const updatedStudent = {
+        FirstName: document.getElementById('firstName').value,
+        LastName: document.getElementById('lastName').value,
+        Email: document.getElementById('email').value,
+        NearCity: document.getElementById('nearCity').value,
+        Guardian: document.getElementById('guardian').value,
+        Course: document.getElementById('course').value.split(','),
+        Subjects: document.getElementById('subjects').value.split(','),
+      };
+
+      const xhr = new XMLHttpRequest();
+      xhr.open('PUT', `http://localhost:3000/api/update-student-by-name/${firstName}`, true);
+      xhr.setRequestHeader('Content-Type', 'application/json');
+      xhr.onload = function () {
+        if (this.status === 200) {
+          const response = JSON.parse(this.responseText);
+          alert(response.message);
+        } else {
+          const response = JSON.parse(this.responseText);
+          alert(response.message);
+        }
+      };
+      xhr.send(JSON.stringify(updatedStudent));
+    }
+  </script>
+</head>
+<body>
+  <!-- Navigation Bar -->
+	<nav class="navigation">
+		<label class="logo"><img src="Images/logo.png" alt="" height="73px"/> Student360</label> 
+		<ul>
+			<li><a class="active"  href="index.html">Home</a></li>
+			<li><a class="hover" href="register.html">Register</a></li>
+			<li><a class="hover" href="students.html">Show Students</a></li>
+			<li><a class="hover" href="up.html">Update Student</a></li>
+			<li><a class="hover" href="delete.html">Delete Student</a></li>
+		</ul>
+	</nav>
+
+  <div class="container mt-4">
+    <h1 class="mb-4">Update Student Details</h1>
+
+ <!-- Form to update by SID -->
+    <h2>Update by SID</h2>
+    <form onsubmit="updateStudentBySID(event)">
+      <div class="form-group">
+        <label for="sid">Student ID (SID):</label>
+        <input type="text" class="form-control" id="sid" >
+      </div>
+      <div class="form-group">
+        <label for="firstName">First Name:</label>
+        <input type="text" class="form-control" id="firstName" >
+      </div>
+      <div class="form-group">
+        <label for="lastName">Last Name:</label>
+        <input type="text" class="form-control" id="lastName" >
+      </div>
+      <div class="form-group">
+        <label for="email">Email:</label>
+        <input type="email" class="form-control" id="email">
+      </div>
+      <div class="form-group">
+        <label for="nearCity">Near City:</label>
+        <input type="text" class="form-control" id="nearCity">
+      </div>
+      <div class="form-group">
+        <label for="guardian">Guardian:</label>
+        <input type="text" class="form-control" id="guardian">
+      </div>
+      <div class="form-group">
+        <label for="course">Course (comma-separated):</label>
+        <input type="text" class="form-control" id="course">
+      </div>
+      <div class="form-group">
+        <label for="subjects">Subjects (comma-separated):</label>
+        <input type="text" class="form-control" id="subjects">
+      </div>
+      <button type="submit" class="btn btn-primary">Update Student by SID</button>
+    </form>
+
+    <!-- Form to update by First Name -->
+    <h2 class="mt-4">Update by First Name</h2>
+    <form onsubmit="updateStudentByName(event)">
+      <div class="form-group">
+        <label for="firstNameName">First Name:</label>
+        <input type="text" class="form-control" id="firstNameName" >
+      </div>
+      <div class="form-group">
+        <label for="firstName">Updated First Name:</label>
+        <input type="text" class="form-control" id="firstName" >
+      </div>
+      <div class="form-group">
+        <label for="lastName">Updated Last Name:</label>
+        <input type="text" class="form-control" id="lastName" >
+      </div>
+      <div class="form-group">
+        <label for="email">Updated Email:</label>
+        <input type="email" class="form-control" id="email">
+      </div>
+      <div class="form-group">
+        <label for="nearCity">Updated Near City:</label>
+        <input type="text" class="form-control" id="nearCity">
+      </div>
+      <div class="form-group">
+        <label for="guardian">Updated Guardian:</label>
+        <input type="text" class="form-control" id="guardian">
+      </div>
+      <div class="form-group">
+        <label for="course">Updated Course (comma-separated):</label>
+        <input type="text" class="form-control" id="course">
+      </div>
+      <div class="form-group">
+        <label for="subjects">Updated Subjects (comma-separated):</label>
+        <input type="text" class="form-control" id="subjects">
+      </div>
+      <button type="submit" class="btn btn-primary">Update Student by First Name</button>
+    </form>
+  </div>
+
+
+
+  <!-- Bootstrap JS and dependencies (jQuery and Popper.js) -->
+  <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.3/dist/umd/popper.min.js"></script>
+  <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white text-center py-4 mt-5">
+      <p>&copy; 2024 Student360</p>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>All Students</title>
+  <!-- Bootstrap CSS -->
+  <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+  <link href="style.css" type="text/css" rel="stylesheet">
+  <script>
+    let allStudents = [];
+
+    // Function to fetch and display all students
+    function fetchAllStudents() {
+      fetch('http://localhost:3000/api/students')
+        .then(response => response.json())
+        .then(students => {
+          allStudents = students; // Store the full student list
+          displayStudents(students); // Initially display all students
+        })
+        .catch(error => {
+          console.error('Error fetching students:', error);
+        });
+    }
+
+    // Function to display students
+    function displayStudents(students) {
+      let output = '<h2>All Students</h2>';
+      students.forEach(student => {
+        output += `
+          <div class="card mb-3">
+            <div class="card-body">
+              <h5 class="card-title">SID: ${student.SID}</h5>
+              <p><strong>Name:</strong> ${student.FirstName} ${student.LastName}</p>
+              <p><strong>Email:</strong> ${student.Email}</p>
+              <p><strong>Near City:</strong> ${student.NearCity}</p>
+              <p><strong>Guardian:</strong> ${student.Guardian}</p>
+              <p><strong>Course:</strong> ${student.Course.join(', ')}</p>
+              <p><strong>Subjects:</strong> ${student.Subjects.join(', ')}</p>
+            </div>
+          </div>
+        `;
+      });
+      document.getElementById('studentList').innerHTML = output;
+    }
+
+    // Function to handle search input
+    function searchStudents() {
+      const query = document.getElementById('searchBar').value.toLowerCase();
+
+      // Filter students based on the search query
+      const filteredStudents = allStudents.filter(student => {
+        return Object.values(student)
+          .flat()
+          .some(field => field.toString().toLowerCase().includes(query));
+      });
+
+      // Display filtered students
+      displayStudents(filteredStudents);
+    }
+
+    // Fetch students when the page loads
+    window.onload = fetchAllStudents;
+  </script>
+</head>
+<body>
+  <!-- Navigation Bar -->
+	<nav class="navigation">
+		<label class="logo"><img src="Images/logo.png" alt="" height="73px"/> Student360</label> 
+		<ul>
+			<li><a class="active"  href="index.html">Home</a></li>
+			<li><a class="hover" href="register.html">Register</a></li>
+			<li><a class="hover" href="students.html">Show Students</a></li>
+			<li><a class="hover" href="up.html">Update Student</a></li>
+			<li><a class="hover" href="delete.html">Delete Student</a></li>
+		</ul>
+	</nav>
+
+  <div class="container mt-4">
+    <h1 class="mb-4">All Students</h1>
+
+    <!-- Search bar to filter students -->
+    <div class="form-group">
+      <input type="text" class="form-control" id="searchBar" placeholder="Search students..." onkeyup="searchStudents()">
+    </div>
+
+    <div id="studentList"></div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="bg-dark text-white text-center py-4 mt-5">
+    <p>&copy; 2024 Student360</p>
+  </footer>
+
+  <!-- Bootstrap JS and dependencies (jQuery and Popper.js) -->
+  <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.3/dist/umd/popper.min.js"></script>
+  <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</body>
+</html>

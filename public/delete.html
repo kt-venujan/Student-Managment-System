@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Delete Student by SID</title>
+  <!-- Bootstrap CSS -->
+  <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+  <link href="style.css" type="text/css" rel="stylesheet">
+  <script>
+    // Function to delete student by SID
+    function deleteStudentBySID(event) {
+      event.preventDefault();
+
+      const sid = document.getElementById('sid').value;
+      
+      if (sid) {
+        fetch(`http://localhost:3000/api/delete-student-by-sid/${sid}`, {
+          method: 'DELETE',
+        })
+          .then(response => response.json())
+          .then(data => {
+            if (data.success) {
+              alert('Student deleted successfully!');
+            } else {
+              alert('Failed to delete student');
+            }
+          })
+          .catch(error => {
+            console.error('Error deleting student:', error);
+            alert('Error deleting student');
+          });
+      } else {
+        alert('Please enter a valid SID');
+      }
+    }
+  </script>
+</head>
+<body class="d-flex flex-column min-vh-100">
+  <!-- Navigation Bar -->
+	<nav class="navigation">
+		<label class="logo"><img src="Images/logo.png" alt="" height="73px"/> Student360</label> 
+		<ul>
+			<li><a class="active"  href="index.html">Home</a></li>
+			<li><a class="hover" href="register.html">Register</a></li>
+			<li><a class="hover" href="students.html">Show Students</a></li>
+			<li><a class="hover" href="up.html">Update Student</a></li>
+			<li><a class="hover" href="delete.html">Delete Student</a></li>
+		</ul>
+	</nav>
+
+  <div class="container mt-4 flex-grow-1">
+    <h1 class="mb-4">Delete Student by SID</h1>
+
+    <!-- Form to delete student by SID -->
+    <form id="deleteStudentFormSID" onsubmit="deleteStudentBySID(event)">
+      <div class="form-group">
+        <label for="sid">Student SID:</label>
+        <input type="text" class="form-control" id="sid" required>
+      </div>
+      <button type="submit" class="btn btn-danger">Delete Student</button>
+    </form>
+  </div>
+
+  <!-- Footer -->
+  <footer class="bg-dark text-white text-center py-4 mt-auto">
+    <p>&copy; 2024 Student360</p>
+  </footer>
+
+  <!-- Bootstrap JS and dependencies (jQuery and Popper.js) -->
+  <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.3/dist/umd/popper.min.js"></script>
+  <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</body>
+</html>
